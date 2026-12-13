@@ -4,10 +4,10 @@ import { EASE, SectionHeading, Tilt } from './fx';
 import { formatDateText } from '../dateFormat';
 
 export default function About() {
-  const internships = experience.filter((item) => /\bintern(ship)?\b/i.test(item.role));
+  const internships = experience.filter((item) => /\bintern(ship)?\b|training|accelerator/i.test(item.role));
   const facts = [
     { k: 'Now', v: education[0].degree, s: `${education[0].school} · ${education[0].place} · ${education[0].period} · ${education[0].score}` },
-    { k: 'Training', v: `${experience[0].role}, ${experience[0].company}`, s: experience[0].period },
+    { k: 'Training', v: experience[0].role, s: `${experience[0].company} & Avanthi Institute of Pharmaceutical Sciences, ${experience[0].place} · ${experience[0].period} · 29/30 PV Test · A+ Mock Interview` },
     { k: 'Focus', v: 'Clinical Informatics & HealthTech', s: 'Pharmaceutical sciences, AI and quality systems' },
     { k: 'Based in', v: profile.location, s: 'India' },
   ];
@@ -99,7 +99,7 @@ export default function About() {
 
           <section className="mt-8" aria-labelledby="experience-heading">
             <h3 id="experience-heading" className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">
-              Experience & Internships
+              Experience, Internships & Training
             </h3>
             <div className="space-y-2">
               {internships.map((item) => (
