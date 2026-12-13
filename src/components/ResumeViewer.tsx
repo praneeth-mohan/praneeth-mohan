@@ -178,9 +178,9 @@ export function ResumeSheet() {
             {achievements.map((a) => (
               <li key={a.id} className="text-xs leading-relaxed text-mist">
                 <span className="font-semibold text-bone">
-                  {a.title} — {a.org}.
+                  {a.title}{(a.org || a.organizers) && <> — {a.org || a.organizers}</>}.
                 </span>{' '}
-                {a.detail}
+                {a.detail}{a.performance && <> Performance: {a.performance}.</>}{a.competencies && <> Core Competencies: {a.competencies}.</>}
               </li>
             ))}
           </ul>
