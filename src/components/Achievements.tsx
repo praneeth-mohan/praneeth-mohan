@@ -97,8 +97,32 @@ export default function Achievements() {
                   <Laurel side="r" />
                 </div>
                 <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{a.title}</h3>
-                <p className="award-accent relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>
-                <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{formatDateText(a.detail)}</p>
+                {a.org && <p className="award-accent relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>}
+                {a.organizers && (
+                  <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">
+                    <span className="font-semibold text-bone">Organizers: </span>{a.organizers}
+                  </p>
+                )}
+                {(a.performance || a.competencies) && (
+                  <ul className="relative mt-3 w-full space-y-2 pl-5 text-left text-[13px] leading-relaxed text-bone/70">
+                    {a.performance && (
+                      <li className="list-disc">
+                        <span className="font-semibold text-bone">Performance: </span>{a.performance}
+                      </li>
+                    )}
+                    {a.competencies && (
+                      <li className="list-none">
+                        <span className="font-semibold text-bone">Core Competencies:</span>
+                        <ul className="mt-1 space-y-1 pl-5">
+                          {a.competencies.split(' • ').map((competency) => (
+                            <li key={competency} className="list-disc">{competency}</li>
+                          ))}
+                        </ul>
+                      </li>
+                    )}
+                  </ul>
+                )}
+                {a.detail && <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{formatDateText(a.detail)}</p>}
                 {a.date && <p className="relative mt-3 text-[10px] font-semibold tracking-[0.18em] text-smoke">{formatDateText(a.date)}</p>}
                 {a.link && (
                   <a
