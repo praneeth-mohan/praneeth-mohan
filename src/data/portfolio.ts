@@ -57,14 +57,21 @@ export const education = [
 
 export const experience = [
   {
-    company: 'Apitoria Pharma Private Limited',
-    role: 'Industrial Intern — Quality Control & Quality Assurance',
-    place: 'Pharmaceutical manufacturing',
-    period: 'May 05, 2026 – Jun 05, 2026',
+    company: 'Clinetra Solutions LLP',
+    role: 'CRT 10-Day Accelerator: Research, Innovation & Pharmacovigilance (60 Hrs)',
+    place: 'Vizianagaram',
+    period: 'November 2026',
     points: [
-      'Hands-on exposure to Quality Control analytical methods and Quality Assurance protocols.',
-      'Worked with batch documentation, cGMP compliance, and pharmaceutical manufacturing line operations.',
+      'Performance: 29/30 PV Test | A+ Mock Interview.',
+      'Core Competencies: ICSR Triage • Day Zero & Timelines • Event Coding • Dechallenge/Rechallenge & Causality • Labelling Review • Narrative Writing • Aggregate Reporting.',
     ],
+  },
+  {
+    company: 'Henry Harvin Education (YuvaIntern)',
+    role: 'Medical Writing Intern',
+    place: 'Remote',
+    period: 'Jul 2026 – Sep 2026',
+    points: ['Completed professional medical writing internship training.'],
   },
   {
     company: 'SkillDzire',
@@ -77,13 +84,6 @@ export const experience = [
     ],
   },
   {
-    company: 'Henry Harvin Education (YuvaIntern)',
-    role: 'Medical Writing Intern',
-    place: 'Remote',
-    period: 'Jul 2026 – Sep 2026',
-    points: ['Completed professional medical writing internship training.'],
-  },
-  {
     company: 'Researium Labs',
     role: 'Advanced Research & Medical Writing Intern',
     place: '15-day intensive hands-on training',
@@ -91,6 +91,16 @@ export const experience = [
     points: [
       'Practiced scientific manuscript writing and systematic literature review techniques.',
       'Studied peer-review submission standards and biomedical journal publishing ethics.',
+    ],
+  },
+  {
+    company: 'Apitoria Pharma Private Limited',
+    role: 'Industrial Intern — Quality Control & Quality Assurance',
+    place: 'Pharmaceutical manufacturing',
+    period: 'May 05, 2026 – Jun 05, 2026',
+    points: [
+      'Hands-on exposure to Quality Control analytical methods and Quality Assurance protocols.',
+      'Worked with batch documentation, cGMP compliance, and pharmaceutical manufacturing line operations.',
     ],
   },
   {
@@ -472,8 +482,23 @@ export type Achievement = {
   link?: string;
   date?: string;
   sortDate?: string;
+  organizers?: string;
+  performance?: string;
+  competencies?: string;
 };
 export const achievements: Achievement[] = [
+  {
+    id: 'clinetra-crt-pharmacovigilance-accelerator',
+    title: 'CRT 10-Day Accelerator: Research, Innovation & Pharmacovigilance (60 Hrs)',
+    org: '',
+    detail: '',
+    laurel: '29/30 PV Test · A+ Interview',
+    date: 'November 2026',
+    sortDate: '2026-11',
+    organizers: 'Clinetra Solutions LLP, Hyderabad',
+    performance: '29/30 PV Test | A+ Mock Interview',
+    competencies: 'ICSR Triage • Day Zero & Timelines • Event Coding • Dechallenge/Rechallenge & Causality • Labelling Review • Narrative Writing • Aggregate Reporting',
+  },
   {
     id: 'antibiotic-after-life-poster-presentation',
     title: 'Poster Presentation — “The Antibiotic After-Life”',
@@ -815,7 +840,7 @@ export const seasons: Season[] = [
   {
     number: 3,
     title: 'Industry & Research',
-    period: 'May – June 2026',
+    period: 'May – November 2026',
     synopsis: 'Practical exposure to pharmaceutical quality systems, biomedical writing, and health-economics pathways.',
     episodes: [
       episode('S03 E01', 'Inside Pharmaceutical Manufacturing', 'Industrial internship at Apitoria Pharma Private Limited covering QC analytical methods, QA protocols, batch records, cGMP, and manufacturing operations.', ['Apitoria Pharma', 'QC', 'QA', 'cGMP', 'Batch Documentation'], 'May 05 – Jun 05, 2026', jade),
@@ -823,6 +848,14 @@ export const seasons: Season[] = [
       episode('S03 E03', 'Molecule to Market', 'Forage simulation covering HEOR, market access modeling, pharmaceutical marketing, and go-to-market strategy.', ['Forage', 'HEOR', 'Market Access', 'Pharmaceutical Marketing'], 'May 23, 2026', amber),
       episode('S03 E04', 'Drug Safety Internship', 'Remote SkillDzire virtual internship processing Individual Case Safety Reports (ICSRs), tracking adverse events, evaluating post-marketing surveillance metrics, and studying ICH-GCP, signal detection, and risk management.', ['SkillDzire', 'Pharmacovigilance', 'ICSRs', 'ICH-GCP', 'Signal Detection'], 'May – Jul 2026', crimson),
       episode('S03 E05', 'Medical Writing Internship', 'Professional medical writing internship with YuvaIntern (Henry Harvin).', ['YuvaIntern', 'Henry Harvin', 'Medical Writing'], 'Dates not provided', violet),
+      episode(
+        'S03 E06',
+        'CRT 10-Day Accelerator: Research, Innovation & Pharmacovigilance (60 Hrs)',
+        'Completed in November 2026 with Clinetra Solutions LLP and Avanthi Institute of Pharmaceutical Sciences, Vizianagaram. Performance: 29/30 PV Test and A+ Mock Interview. Core competencies: ICSR triage; Day Zero and timelines; event coding; dechallenge/rechallenge and causality; labelling review; narrative writing; aggregate reporting.',
+        ['Clinetra Solutions LLP', 'Avanthi Institute of Pharmaceutical Sciences', '29/30 PV Test', 'A+ Mock Interview', 'ICSR Triage', 'Day Zero & Timelines', 'Event Coding', 'Causality', 'Narrative Writing', 'Aggregate Reporting'],
+        'November 2026',
+        jade,
+      ),
     ],
   },
   {
