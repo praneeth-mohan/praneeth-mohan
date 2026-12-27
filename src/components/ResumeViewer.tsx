@@ -1,59 +1,206 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import type { Episode } from '../data/portfolio';
-import { EASE, Tilt } from './fx';
-import { PosterBackdrop } from './Poster';
+import { achievements, certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
+import { EASE, Magnetic, SectionHeading } from './fx';
 import { formatDateText } from '../dateFormat';
 
-export default function EpisodeCard({ episode, index }: { episode: Episode; index: number }) {
-  const [season, ep] = episode.code.split(' ');
+/** THE FULL STORY — a designed resume preview plus view / download actions. */
+export default function ResumeSection({ onView }: { onView: () => void }) {
   return (
-    <motion.article
-      className="w-[80vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw]"
-      initial={{ opacity: 0, y: 30, rotateY: -8 }}
-      animate={{ opacity: 1, y: 0, rotateY: 0 }}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
-    >
-      <Tilt max={7} className="group h-full rounded-xl">
-        <div className="flex h-full flex-col overflow-hidden rounded-xl bg-ink-2 ring-1 ring-white/10 transition duration-500 group-hover:ring-crimson-2/60">
-          <div className="relative aspect-video overflow-hidden">
-            <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
-              <PosterBackdrop palette={episode.palette}>
-                <span className="absolute -bottom-6 right-2 font-display text-[7.5rem] leading-none text-white/[0.09]">{ep}</span>
-              </PosterBackdrop>
-            </div>
-            <div className="absolute left-4 top-4 flex items-center gap-2">
-              <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
-            </div>
-            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">{episode.title}</h4>
+    <>
+      <SectionHeading kicker="The screenplay" title="The Full Story" />
+      <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <motion.div
+          initial={{ opacity: 0, y: 60, rotateX: 10 }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ duration: 1.1, ease: EASE }}
+          style={{ transformPerspective: 1600 }}
+        >
+          <CollapsibleSheet />
+        </motion.div>
+
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
+          <p className="mt-3 text-sm leading-relaxed text-mist">
+            Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
+          </p>
+          <div className="mt-6 flex flex-col gap-3">
+            <Magnetic className="w-full">
+              <button
+                type="button"
+                data-cursor="view"
+                onClick={onView}
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+              >
+                ▶ View Resume
+              </button>
+            </Magnetic>
+            <Magnetic className="w-full">
+              <a
+                href={profile.resumePdf}
+                download="Amalapurapu_Praneeth_Mohan_Resume.pdf"
+                data-cursor="link"
+                className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
+              >
+                ⤓ Download Resume
+              </a>
+            </Magnetic>
           </div>
-          <div className="flex flex-1 flex-col p-4">
-            <div className="mb-2 flex items-center justify-between text-[11px] text-smoke">
-              <span className="font-semibold text-mist">{formatDateText(episode.runtime)}</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-[10px] text-bone transition group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
-                ▶
-              </span>
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
+            {[
+              { v: String(projects.length), k: 'Originals' },
+              { v: String(certifications.length), k: 'Certificates' },
+            ].map((s) => (
+              <div key={s.k} className="bg-ink-2 px-2 py-4">
+                <dd className="font-display text-3xl leading-none text-bone">{s.v}</dd>
+                <dt className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{s.k}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** On phones the sheet starts as a teaser so the page keeps its pace; desktop shows it in full. */
+function CollapsibleSheet() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[4000px]' : 'max-h-[560px]'}`}>
+        <ResumeSheet />
+      </div>
+      {!open && (
+        <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center rounded-b-2xl bg-gradient-to-t from-ink via-ink/85 to-transparent pb-4 md:hidden">
+          <button type="button" onClick={() => setOpen(true)} className="glass min-h-11 rounded-full px-5 text-sm font-semibold text-bone">
+            Read the full story ↓
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function H({ children }: { children: string }) {
+  return <h4 className="mb-3 mt-7 border-b border-white/10 pb-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2 first:mt-0">{children}</h4>;
+}
+
+export function ResumeSheet() {
+  return (
+    <article className="resume-sheet relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#121218,#0c0c11)] p-6 ring-1 ring-white/10 sm:p-10">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent" />
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">STARRING</p>
+          <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
+        </div>
+        <div className="text-xs leading-relaxed text-mist sm:text-right">
+          <a href={`mailto:${profile.email}`} className="block hover:text-bone">
+            {profile.email}
+          </a>
+          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
+            LinkedIn ↗
+          </a>
+          {' · '}
+          <a href={profile.links.github} target="_blank" rel="noreferrer" className="hover:text-bone">
+            GitHub ↗
+          </a>
+        </div>
+      </header>
+
+      <div className="grid gap-x-10 md:grid-cols-[1.4fr_1fr]">
+        <div>
+          <H>Education</H>
+          {education.map((e) => (
+            <div key={e.school} className="mb-4">
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <p className="text-sm font-semibold text-bone">
+                  {e.school}, {e.place}
+                </p>
+                <p className="text-xs text-smoke">{formatDateText(e.period)}</p>
+              </div>
+              <p className="text-xs text-mist">
+                {e.degree}{e.score && <> · <span className="text-bone/80">{e.score}</span></>}
+              </p>
             </div>
-            <p className="text-sm leading-relaxed text-bone/80">{formatDateText(episode.description)}</p>
-            {episode.highlights && episode.highlights.length > 0 && (
-              <ul className="mt-3 space-y-1 pl-5 text-xs leading-relaxed text-bone/70">
-                {episode.highlights.map((highlight) => (
-                  <li key={highlight} className="list-disc">{formatDateText(highlight)}</li>
+          ))}
+
+          <H>Work Experience</H>
+          {experience.map((x) => (
+            <div key={x.company}>
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <div>
+                  <p className="text-sm font-semibold text-bone">
+                    {x.company} — {x.role}
+                  </p>
+                  <p className="text-xs text-mist">{x.place}</p>
+                </div>
+                <p className="text-xs text-smoke">{formatDateText(x.period)}</p>
+              </div>
+              <ul className="mt-2 space-y-1.5">
+                {x.points.map((p) => (
+                  <li key={p} className="flex gap-2 text-xs leading-relaxed text-mist">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                    {p}
+                  </li>
                 ))}
               </ul>
-            )}
-            {episode.tags.length > 0 && (
-              <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-                {episode.tags.map((t) => (
-                  <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-mist">
-                    {formatDateText(t)}
-                  </span>
-                ))}
+            </div>
+          ))}
+
+          <H>Projects</H>
+          {projects.map((p) => (
+            <div key={p.id} className="mb-3">
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <p className="text-sm font-semibold text-bone">{p.title}</p>
+                <p className="text-xs text-smoke">{p.year}</p>
               </div>
-            )}
+              <p className="text-xs text-mist">{p.stack.join(', ')}</p>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <H>Skills</H>
+          <div className="space-y-2">
+            {skillCategories.map((c) => (
+              <p key={c.id} className="text-xs leading-relaxed text-mist">
+                <span className="font-semibold text-bone">{c.title}: </span>
+                {c.skills.map((s) => s.name).join(', ')}
+              </p>
+            ))}
+          </div>
+
+          <H>Achievements</H>
+          <ul className="space-y-2">
+            {achievements.map((a) => (
+              <li key={a.id} className="text-xs leading-relaxed text-mist">
+                <span className="font-semibold text-bone">
+                  {a.title}{(a.org || a.organizers) && <> — {a.org || a.organizers}</>}.
+                </span>{' '}
+                {a.detail}{a.performance && <> Performance: {a.performance}.</>}{a.competencies && <> Core Competencies: {a.competencies}.</>}
+              </li>
+            ))}
+          </ul>
+
+          <H>Certifications</H>
+          <div className="space-y-2 text-xs leading-relaxed text-mist">
+            {certifications.map((certification, index) => (
+              <div key={certification.name} className="flex items-start gap-3">
+                <span className="w-5 shrink-0 text-right font-bold tabular-nums text-crimson-2">{index + 1}</span>
+                <p>
+                <span className="font-semibold text-bone">{certification.name}</span>
+                {' — '}
+                {certification.issuer}
+                {certification.completedAt && ` · ${certification.completedAt}`}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-      </Tilt>
-    </motion.article>
+      </div>
+    </article>
   );
 }
