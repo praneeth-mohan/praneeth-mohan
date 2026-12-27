@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 
 /** Horizontal rail controls; visible on touch devices and on hover/focus elsewhere. */
-export function RailButtons({ rail }: { rail: RefObject<HTMLDivElement | null> }) {
+export function RailButtons({ rail, hideOnMobile = false }: { rail: RefObject<HTMLDivElement | null>; hideOnMobile?: boolean }) {
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
 
@@ -27,7 +27,7 @@ export function RailButtons({ rail }: { rail: RefObject<HTMLDivElement | null> }
   };
 
   const base =
-    'absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-ink/85 text-2xl text-bone shadow-lg backdrop-blur transition hover:border-white/60 hover:text-white focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 group-hover/rail:opacity-100';
+    `absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-ink/85 text-2xl text-bone shadow-lg backdrop-blur transition hover:border-white/60 hover:text-white focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 group-hover/rail:opacity-100 ${hideOnMobile ? 'max-sm:hidden' : ''}`;
 
   return (
     <>
