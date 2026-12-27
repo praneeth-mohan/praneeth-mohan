@@ -942,7 +942,7 @@ for (const season of seasons) {
 export type TopPick = { label: string; title: string; detail: string; palette: Palette; project: Project };
 export const topPicks: TopPick[] = [
   { label: 'The HealthTech Original', title: projects[0].title, detail: 'Medication safety', palette: projects[0].palette, project: projects[0] },
-  { label: 'The Safety Original', title: projects[1].title, detail: 'Mobile safety • Driver attentiveness', palette: projects[1].palette, project: projects[1] },
+  { label: 'The Safety Original', title: projects[1].title, detail: 'Manual crash SOS • Emergency location alerts', palette: projects[1].palette, project: projects[1] },
   { label: 'The Pharmacy Original', title: projects[4].title, detail: 'First prize • Avanthi Institute of Pharmaceutical Sciences • Feb 2025', palette: projects[4].palette, project: projects[4] },
 ];
 
