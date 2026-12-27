@@ -16,7 +16,7 @@ function EpisodeRail({ season }: { season: Season }) {
           <EpisodeCard key={episode.code} episode={episode} index={index} />
         ))}
       </div>
-      <RailButtons rail={rail} />
+      <RailButtons rail={rail} hideOnMobile />
     </div>
   );
 }
@@ -29,7 +29,7 @@ export default function Seasons() {
       <SectionHeading
         kicker={`${seasons.length} Seasons`}
         title="My Journey"
-        aside={<p className="max-w-xs text-xs leading-relaxed text-mist sm:text-sm">Choose a season, then swipe or tap an arrow to browse its episodes.</p>}
+        aside={<p className="max-w-xs text-xs leading-relaxed text-mist sm:text-sm">Choose a season, then swipe through episodes or use the arrows on desktop.</p>}
       />
 
       <div className="gutter grid gap-2 sm:gap-3">
