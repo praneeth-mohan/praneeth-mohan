@@ -241,56 +241,48 @@ export const projects: Project[] = [
     id: 'driveshield',
     title: 'DriveShield',
     year: '2026',
-    genre: 'Vehicular Safety • Edge AI • Mobile Safety Systems',
-    logline: 'A driver-safety application concept combining phone sensors, camera-based fatigue checks, and context-aware alerts.',
+    genre: 'Emergency Response • Location Sharing • Mobile Safety',
+    logline: 'A smart emergency alert system designed to reduce response delays after a crash. Victims can manually trigger an SOS to share their real-time location with emergency services and selected contacts.',
     logo: asset('driveshield.png'),
-    stack: ['Android Native (Java/Kotlin)', 'Accelerometer & Gyroscope', 'GPS Geofencing', 'Driver-Facing Camera', 'Real-Time Alerts'],
+    stack: ['Android Native (Java/Kotlin)', 'Manual SOS', 'GPS Location Sharing', 'Emergency Contacts', 'GSM/LTE Alerts'],
     build: [
-      'Designed a mobile driver-safety concept using device sensors, location, and driver-facing camera signals.',
-      'Planned context-aware call and notification handling with in-cabin alerts.',
+      'Designed a manual SOS flow so crash victims can request help even when disoriented.',
+      'Shares the user’s real-time location with emergency services and selected contacts to help responders find them.',
+      'Supports notifying multiple emergency contacts, including hospitals, police, and fire services.',
+      'Designed GSM/LTE messaging for alerts in areas with limited connectivity.',
     ],
     features: [
-      'Driving mode with context-aware notification handling',
-      'Fatigue and drowsiness checks using driver-facing camera signals',
-      'Driver scorecards for braking, acceleration, and lane-change patterns',
-      'GPS geofencing and speed-threshold alerts',
-      'Incident logging with location and emergency-contact notifications',
+      'Manual SOS activation after a crash',
+      'Real-time location sharing in emergency alerts',
+      'Simultaneous alerts to multiple emergency contacts and services',
+      'GSM/LTE communication designed for use in remote areas',
     ],
     metrics: [],
     detailSections: [
       {
-        title: 'Core Technology & System Components',
+        title: 'Emergency Alert Workflow',
         items: [
-          'Mobile architecture — Android-native application using Java / Kotlin.',
-          'Sensor and telematics inputs — accelerometer, gyroscope, GPS geofencing, and vehicle profiles.',
-          'Driver monitoring — camera-based fatigue and distraction checks processed on the device.',
-          'Communication — real-time audio / visual alerts with planned call and message management.',
+          'The user manually activates SOS when they need help after a crash.',
+          'The alert includes real-time location information to help emergency responders locate the user.',
+          'Notifications can be sent to selected emergency services and multiple contacts, including hospitals, police, and fire services.',
+          'GSM/LTE communication is intended to support alert delivery in remote areas with limited connectivity.',
         ],
       },
       {
-        title: 'Uses & Key Modules',
+        title: 'Core Features',
         items: [
-          'Intelligent Driving Mode — manages calls, notifications, and audio alerts based on vehicle motion.',
-          'Fatigue & Drowsiness Detection — checks driver-facing camera signals and blinking patterns to trigger audio prompts.',
-          'Driver Self-Coaching & Analytics — summarizes hard braking, acceleration, and lane-change events in daily scorecards.',
-          'Geofencing & Speed Compliance — compares vehicle location and speed with configured road thresholds.',
-          'Emergency Incident Logger — records possible sudden deceleration or impact events and can notify selected contacts.',
+          'Manual SOS activation initiated by the person involved in the crash.',
+          'Real-time location sharing with emergency services and trusted contacts.',
+          'Multi-recipient emergency notifications for faster coordination.',
+          'GSM/LTE-based alert delivery for remote-area scenarios.',
         ],
       },
       {
-        title: 'Advantages in the Project Design',
+        title: 'Project Goal',
         items: [
-          'Designed for common Android phones without requiring dedicated fleet telematics hardware.',
-          'Processes camera and motion signals on-device to avoid continuous video uploads.',
-          'Uses motion context to reduce nonessential notifications while the vehicle is moving.',
-        ],
-      },
-      {
-        title: 'Expected Impact',
-        items: [
-          'Designed to reduce mobile distractions through context-aware notification handling.',
-          'Driver prompts and trip summaries are intended to encourage safer driving habits.',
-          'Smoother driving is intended to support lower vehicle wear and fuel use.',
+          'Bridge the gap between a crash and a request for help when a victim can manually activate the alert.',
+          'Provide responders with location details and notify multiple emergency contacts.',
+          'Help reduce emergency response delays; arrival time depends on network and responder availability.',
         ],
       },
     ],
@@ -792,7 +784,7 @@ export const skillEvidence: Record<string, string[]> = {
   'Health Economics & Outcomes Research': ['Forage Molecule to Market Job Simulation'],
 };
 
-export type Episode = { code: string; title: string; description: string; tags: string[]; runtime: string; palette: Palette };
+export type Episode = { code: string; title: string; description: string; tags: string[]; runtime: string; palette: Palette; highlights?: string[] };
 export type Season = { number: number; title: string; period: string; synopsis: string; episodes: Episode[] };
 
 const episode = (
@@ -802,7 +794,8 @@ const episode = (
   tags: string[],
   runtime: string,
   palette: Palette,
-): Episode => ({ code, title, description, tags, runtime, palette });
+  highlights?: string[],
+): Episode => ({ code, title, description, tags, runtime, palette, highlights });
 
 export const seasons: Season[] = [
   {
@@ -831,7 +824,7 @@ export const seasons: Season[] = [
     episodes: [
       episode('S02 E01', 'MediGuard AI: Medication Safety', 'Desktop and mobile health assistance with interaction screening, side-effect monitoring, and dosage alerts.', ['Python', 'Electron', 'AI APIs', 'Pharmacovigilance'], '2026', jade),
       episode('S02 E02', 'Cloud Deployment & Global Release', 'MediGuard AI live on mediguardai.dpdns.org with Cloudflare DNS/SSL and Firebase integration; published on Uptodown.', ['Cloudflare', 'Firebase', 'Uptodown', 'SSL'], '2026', ocean),
-      episode('S02 E03', 'DriveShield: Eyes on the Road', 'A mobile driver-safety concept using phone sensors, location, camera-based fatigue checks, and context-aware alerts.', ['Android', 'GPS', 'Driver Safety', 'Mobile Alerts'], '2026', amber),
+      episode('S02 E03', 'DriveShield: Emergency SOS', 'A smart emergency alert system that lets crash victims manually trigger an SOS and share their real-time location with emergency services and selected contacts.', ['Manual SOS', 'Real-Time Location', 'Emergency Contacts', 'GSM/LTE'], '2026', amber),
       episode('S02 E04', 'MSME Idea Hackathon 6.0', 'MediGuard AI was presented at IDEATHON and selected for the final round.', ['MediGuard AI', 'IDEATHON', 'MSME Idea Hackathon 6.0', 'Final Round'], '2026', ocean),
       episode('S02 E05', 'Bharatiya Antariksh', 'AI-driven crop-type identification and moisture-stress detection with an irrigation advisory, submitted to the Bharatiya Antariksh Hackathon by ISRO and Hack2skill. The proposal connects agricultural analytics with a Pharmacognosy & Phytochemistry angle.', ['ISRO', 'Hack2skill', 'Crop Type', 'Moisture Stress', 'Irrigation Advisory', 'Pharmacognosy'], 'Aug 15, 2026', violet),
       episode('S02 E06', 'VitaCode: PharmaTech Direction', 'Executive leadership for pharma-tech strategy and technical direction, leading a five-person team of developers and designers.', ['VitaCode', 'Executive Leadership', 'PharmaTech', 'Team of 5'], '2026', jade),
@@ -851,10 +844,19 @@ export const seasons: Season[] = [
       episode(
         'S03 E06',
         'CRT 10-Day Accelerator: Research, Innovation & Pharmacovigilance (60 Hrs)',
-        'Completed in November 2026 with Clinetra Solutions LLP and Avanthi Institute of Pharmaceutical Sciences, Vizianagaram. Performance: 29/30 PV Test and A+ Mock Interview. Core competencies: ICSR triage; Day Zero and timelines; event coding; dechallenge/rechallenge and causality; labelling review; narrative writing; aggregate reporting.',
-        ['Clinetra Solutions LLP', 'Avanthi Institute of Pharmaceutical Sciences', '29/30 PV Test', 'A+ Mock Interview', 'ICSR Triage', 'Day Zero & Timelines', 'Event Coding', 'Causality', 'Narrative Writing', 'Aggregate Reporting'],
+        'Organized by Clinetra Solutions LLP, Hyderabad. Performance: 29/30 PV Test | A+ Mock Interview.',
+        [],
         'November 2026',
         jade,
+        [
+          'ICSR Triage',
+          'Day Zero & Timelines',
+          'Event Coding',
+          'Dechallenge/Rechallenge & Causality',
+          'Labelling Review',
+          'Narrative Writing',
+          'Aggregate Reporting',
+        ],
       ),
     ],
   },
@@ -963,7 +965,7 @@ export const introSlides: IntroSlide[] = [
     title: 'Built for real-world problems.',
     lines: [
       'MediGuard AI — medication safety and patient assistance',
-      'DriveShield — driver fatigue and attentiveness monitoring',
+      'DriveShield — manual crash SOS and emergency location alerts',
       'MSME HealthTech prototype and Bharatiya Antariksh hackathon proposal',
     ],
   },
