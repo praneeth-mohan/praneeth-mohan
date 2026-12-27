@@ -25,7 +25,7 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
               <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
               <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
             </div>
-            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">{episode.title}</h4>
+            <h4 className="absolute bottom-4 left-4 right-4 font-display text-2xl leading-tight tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl sm:leading-none">{episode.title}</h4>
           </div>
           <div className="flex flex-1 flex-col p-4">
             <div className="mb-2 flex items-center justify-between text-[11px] text-smoke">
@@ -35,13 +35,22 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
               </span>
             </div>
             <p className="text-sm leading-relaxed text-bone/80">{formatDateText(episode.description)}</p>
-            <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-              {episode.tags.map((t) => (
-                <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-mist">
-                  {formatDateText(t)}
-                </span>
-              ))}
-            </div>
+            {episode.highlights && episode.highlights.length > 0 && (
+              <ul className="mt-3 space-y-1 pl-5 text-xs leading-relaxed text-bone/70">
+                {episode.highlights.map((highlight) => (
+                  <li key={highlight} className="list-disc">{formatDateText(highlight)}</li>
+                ))}
+              </ul>
+            )}
+            {episode.tags.length > 0 && (
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                {episode.tags.map((t) => (
+                  <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-mist">
+                    {formatDateText(t)}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </Tilt>
